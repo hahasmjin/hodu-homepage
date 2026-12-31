@@ -1704,6 +1704,47 @@ button {
   flex-shrink: 0;
 }
 
+.info-tile--media {
+  gap: 12px;
+}
+
+.info-tile__head-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-tile__head-row .info-tile__icon {
+  margin-bottom: 0;
+}
+
+.resource-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 6px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.resource-player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.info-tile__foot-row {
+  width: 100%;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .split-banner-card__photos {
   margin-top: 28px;
   display: grid;
