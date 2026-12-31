@@ -771,7 +771,7 @@
       'ORG:호두나무숨결 · 마음챙김소통연구소',
       'TITLE:명상 안내자 · 마음챙김소통',
       'EMAIL;TYPE=INTERNET:sjo213@naver.com',
-      'URL:http://www.hodunamubreath.com/',
+      'URL:https://www.hodunamubreath.com/',
       'X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/sumyoungjin/',
       'NOTE:마음챙김 · 하트스마일명상 · 감정코칭 · 관계와 소통',
       'END:VCARD'
@@ -785,8 +785,8 @@
 
   document.getElementById('copy-site-link-btn')?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('http://www.hodunamubreath.com/');
-      showToast('홈페이지 주소(http://www.hodunamubreath.com/)를 복사했습니다.');
+      await navigator.clipboard.writeText('https://www.hodunamubreath.com/');
+      showToast('홈페이지 주소(https://www.hodunamubreath.com/)를 복사했습니다.');
     } catch {
       showToast('주소 복사에 실패했습니다.');
     }
