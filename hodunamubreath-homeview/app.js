@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const BASE_IMG = 'https://mindful-connection-jin.morganpark0604.chatgpt.site';
+  const BASE_IMG = './assets';
+  const resolveAsset = (path) => (window.__EMBEDDED_ASSETS__ && window.__EMBEDDED_ASSETS__[path]) || path;
 
   /* =========================================================================
      DATA: 13 Activity Archive Entries (Verbatim from hodunamubreath.com)
@@ -428,7 +429,7 @@
       if (phaseImg) {
         phaseImg.style.opacity = '0.35';
         setTimeout(() => {
-          phaseImg.src = data.img;
+          phaseImg.src = resolveAsset(data.img);
           phaseImg.alt = data.alt;
           phaseImg.style.opacity = '1';
         }, 140);
@@ -498,7 +499,7 @@
       document.getElementById('program-dialog-eyebrow').textContent = item.eyebrow;
       document.getElementById('program-dialog-title').textContent = item.title;
       const img = document.getElementById('program-dialog-img');
-      img.src = item.img;
+      img.src = resolveAsset(item.img);
       img.alt = item.title;
       document.getElementById('program-dialog-desc').textContent = item.desc;
       const ul = document.getElementById('program-dialog-points');
@@ -606,7 +607,7 @@
 
     galleryGrid.innerHTML = visiblePhotos.map((photo, idx) => `
       <button type="button" class="gallery-card" data-photo-idx="${idx}" aria-label="${photo.caption} 확대 보기">
-        <img src="${photo.src}" alt="${photo.caption}" loading="lazy">
+        <img src="${resolveAsset(photo.src)}" data-src="${photo.src}" alt="${photo.caption}">
         <span class="gallery-card__cap">${photo.caption}</span>
       </button>
     `).join('');
@@ -647,7 +648,7 @@
     if (!pool.length || !photoDialog) return;
     lightboxIndex = (idx + pool.length) % pool.length;
     const item = pool[lightboxIndex];
-    lightboxImg.src = item.src;
+    lightboxImg.src = resolveAsset(item.src);
     lightboxImg.alt = item.caption;
     lightboxCap.textContent = item.caption;
     lightboxCounter.textContent = `${lightboxIndex + 1} / ${pool.length}`;

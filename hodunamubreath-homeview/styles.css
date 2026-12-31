@@ -78,7 +78,9 @@ img {
   height: auto;
 }
 
-img[src*="studio-portrait.webp"] {
+img[src*="studio-portrait.webp"],
+img[data-src*="studio-portrait.webp"],
+.is-studio-portrait {
   object-position: center 78% !important;
 }
 
