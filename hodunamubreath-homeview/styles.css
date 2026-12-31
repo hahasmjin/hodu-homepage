@@ -1668,6 +1668,42 @@ button {
   color: var(--ink-secondary);
 }
 
+.info-tile--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.info-tile__wide-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 660px;
+}
+
+.info-tile__eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-amber);
+}
+
+.info-tile__tags {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+}
+
+.info-tile__wide-action {
+  flex-shrink: 0;
+}
+
 .split-banner-card__photos {
   margin-top: 28px;
   display: grid;
