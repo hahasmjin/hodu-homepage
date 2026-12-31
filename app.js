@@ -705,28 +705,104 @@
   });
 
   /* =========================================================================
-     SECTION 12: Contact Form (Email Draft + DM Copy) & Profile Utilities
+     SECTION 12: Contact Form (Web3Forms Direct Email + DM Copy) & Profile Utilities
      ========================================================================= */
+  const WEB3FORMS_KEY = 'eaf7706d-5eca-4294-9f93-9733c3369a62';
   const inquiryForm = document.getElementById('inquiry-form');
-  const prepareEmailBtn = document.getElementById('prepare-email');
+  const sendEmailBtn = document.getElementById('send-email-btn');
+  const copyDmBtn = document.getElementById('copy-dm-btn');
+  const formStatus = document.getElementById('form-status');
 
   function buildInquiryText() {
     const kind = document.getElementById('kind')?.value || '마음챙김 소통명상';
     const org = document.getElementById('organization')?.value.trim() || '(미입력)';
+    const contact = document.getElementById('reply-contact')?.value.trim() || '(미입력)';
     const msg = document.getElementById('message')?.value.trim() || '(내용을 입력해 주세요)';
-    return `[호두나무숨결 · 진수명 강의·협업 문의]\n- 문의 분야: ${kind}\n- 기관/성함: ${org}\n- 문의 내용:\n${msg}`;
+    return `[호두나무숨결 · 진수명 강의·협업 문의]\n- 문의 분야: ${kind}\n- 기관/성함: ${org}\n- 회신 연락처: ${contact}\n- 문의 내용:\n${msg}`;
   }
 
-  prepareEmailBtn?.addEventListener('click', () => {
-    const kind = document.getElementById('kind')?.value || '강의·협업';
-    const subject = encodeURIComponent(`[호두나무숨결 문의] ${kind}`);
-    const body = encodeURIComponent(buildInquiryText());
-    window.location.href = `mailto:sjo213@naver.com?subject=${subject}&body=${body}`;
-    showToast('이메일 작성 창을 준비했습니다.');
-  });
+  function setFormStatus(type, text) {
+    if (!formStatus) return;
+    formStatus.hidden = false;
+    formStatus.className = `form-status form-status--${type}`;
+    formStatus.textContent = text;
+  }
 
   inquiryForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const kind = document.getElementById('kind')?.value || '강의·협업';
+    const orgEl = document.getElementById('organization');
+    const contactEl = document.getElementById('reply-contact');
+    const msgEl = document.getElementById('message');
+    const org = orgEl?.value.trim() || '';
+    const contact = contactEl?.value.trim() || '';
+    const msg = msgEl?.value.trim() || '';
+
+    if (!org) {
+      setFormStatus('error', '기관·모임 또는 성함을 입력해 주세요.');
+      orgEl?.focus();
+      return;
+    }
+    if (!contact) {
+      setFormStatus('error', '답변받으실 이메일 또는 전화번호를 입력해 주세요.');
+      contactEl?.focus();
+      return;
+    }
+    if (!msg) {
+      setFormStatus('error', '문의 내용을 입력해 주세요.');
+      msgEl?.focus();
+      return;
+    }
+
+    if (sendEmailBtn) {
+      sendEmailBtn.disabled = true;
+      sendEmailBtn.textContent = '전송 중…';
+    }
+    if (formStatus) formStatus.hidden = true;
+
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: `[호두나무숨결 문의] ${kind} - ${org}`,
+      from_name: '호두나무숨결 홈페이지',
+      '문의 분야': kind,
+      '기관·모임 또는 성함': org,
+      '회신 연락처': contact,
+      '문의 내용': msg
+    };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+      payload.email = contact;
+      payload.replyto = contact;
+    }
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setFormStatus('success', '문의가 진수명 선생님 이메일(sjo213@naver.com)로 정상 전송되었습니다. 확인 후 답변드리겠습니다.');
+        showToast('문의 메일이 정상적으로 전송되었습니다.');
+        inquiryForm.reset();
+      } else {
+        throw new Error(data.message || '전송 오류');
+      }
+    } catch (err) {
+      setFormStatus('error', '전송 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도하시거나 아래 ‘DM 내용 복사’ 또는 sjo213@naver.com으로 직접 문의해 주세요.');
+      showToast('메일 전송에 실패했습니다. 다시 시도해 주세요.');
+    } finally {
+      if (sendEmailBtn) {
+        sendEmailBtn.disabled = false;
+        sendEmailBtn.textContent = '메일로 바로 보내기';
+      }
+    }
+  });
+
+  copyDmBtn?.addEventListener('click', async () => {
     const text = buildInquiryText();
     try {
       await navigator.clipboard.writeText(text);

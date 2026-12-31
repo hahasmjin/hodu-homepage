@@ -2486,10 +2486,40 @@ textarea.apple-input {
 }
 
 .form-note {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-size: 12px;
   line-height: 1.5;
   color: var(--ink-tertiary);
+}
+
+.req-mark {
+  color: var(--accent-amber);
+}
+
+.form-status {
+  margin: 0 0 18px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.form-status--success {
+  background: rgba(0, 128, 9, 0.1);
+  color: #006607;
+  border: 1px solid rgba(0, 128, 9, 0.22);
+}
+
+.form-status--error {
+  background: rgba(227, 0, 0, 0.08);
+  color: #b80000;
+  border: 1px solid rgba(227, 0, 0, 0.2);
+}
+
+.pill-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .form-actions {
