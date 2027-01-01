@@ -1,0 +1,9 @@
+이 폴더(pdfs/)에 아래 5개의 강의안·프로필 PDF 파일을 넣으신 뒤,
+상위 폴더의 site-content.js 파일에서 해당 pdfUrl 항목을 채워 주시면
+홈페이지의 PDF 다운로드 버튼이 바로 작동합니다.
+
+1. 전체_강사_프로필.pdf        -> site-content.js의 brand.profilePdfFile: './pdfs/전체_강사_프로필.pdf'
+2. 학부모_성인_강의안.pdf      -> programs[0].pdfUrl: './pdfs/학부모_성인_강의안.pdf'
+3. 청소년_학생_강의안.pdf      -> programs[1].pdfUrl: './pdfs/청소년_학생_강의안.pdf'
+4. 군부대_기관_강의안.pdf      -> programs[2].pdfUrl: './pdfs/군부대_기관_강의안.pdf'
+5. 시니어_일반_강의안.pdf      -> programs[3].pdfUrl: './pdfs/시니어_일반_강의안.pdf'
